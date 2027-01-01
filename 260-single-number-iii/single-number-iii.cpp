@@ -8,8 +8,8 @@ public:
         }
         // Concept of Buckets:-
         int b1=0,b2=0;
-        long a=x&(x-1);
-        a=a^x;
+        long a=(x&(x-1))^x;
+        ;
         for(int i=0;i<n;i++){
             if(nums[i]&a)   b1^=nums[i];
             else    b2^=nums[i];
