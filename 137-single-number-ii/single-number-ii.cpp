@@ -12,11 +12,17 @@ public:
     //     }
     //     return ans;
 
-        sort(nums.begin(),nums.end());
-        if(n==1)    return nums[0];
-        for(int i=1;i<=n;i+=3){
-            if( i>=n || nums[i-1]!=nums[i])    return nums[i-1];
+        // sort(nums.begin(),nums.end());
+        // for(int i=1;i<n;i+=3){
+        //     if(nums[i-1]!=nums[i])    return nums[i-1];
+        // }
+        // return nums[n-1];
+
+        int ones=0,twos=0;
+        for(auto i:nums){
+            ones=(ones^i)&~twos;
+            twos=(twos^i)&~ones;
         }
-        return -1;
+        return ones;
     }
 };
