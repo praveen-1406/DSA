@@ -1,17 +1,16 @@
 class Solution {
 public:
     int findContentChildren(vector<int>& g, vector<int>& s) {
-        sort(g.begin(),g.end());
-        sort(s.begin(),s.end());
-        int gp=g.size()-1;
-        int sp=s.size()-1;
-        int cnt=0;
-        while(gp>=0 && sp>=0){
-            if(g[gp]>s[sp]) gp--;
-            else if(g[gp]<=s[sp]){
-                gp--;
-                sp--;
+        sort(begin(g),end(g));
+        sort(begin(s),end(s));
+        int i=0,j=0,cnt=0;
+        while(i<g.size() && j<s.size()){
+            if(g[i]<=s[j]){
                 cnt++;
+                i++;
+                j++;
+            }else{
+                j++;
             }
         }
         return cnt;
